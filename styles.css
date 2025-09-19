@@ -1,0 +1,502 @@
+/* Work card top section color */
+/* Root variables and font import */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap");
+:root {
+  --spacing-0: 0px;
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  /* Colors */
+  --white: #ffffff;
+  --black: #000000;
+  --navy-950: #0e1323;
+  --navy-900: #1c204b;
+  --navy-800: #33397a;
+  --navy-200: #bbc0ff;
+  --orange-300: #ff8b64;
+  --purple-700: #7335d2;
+  --purple-600: #5747ea;
+  --purple-500: #7078c9;
+  --blue-300: #55c2e6;
+  --pink-400: #ff5e7d;
+  --green-400: #4bcf82;
+  --yellow-300: #f1c75b;
+  --grey-200: #dbdbdb;
+}
+
+/* Universal box-sizing and font reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Body styles: background, centering, font */
+body {
+  background-color: var(--navy-950);
+  color: var(--white);
+  line-height: 1.6;
+  font-family: "Rubik";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+/* Link styles */
+a {
+  color: var(--purple-600);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Container for all dashboard content */
+.container {
+  margin: 0 auto;
+  padding: var(--spacing-400);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: max-width, padding, gap, grid-template-columns, grid-template-rows;
+}
+
+/* Profile card: user info and filter buttons */
+.profile-card {
+  background-color: var(--navy-900);
+  border-radius: 15px;
+  /* padding: var(--spacing-300); */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease-in-out;
+  transition-property: grid-column, grid-row, width, height, flex-direction;
+  /* gap: var(--spacing-300); */
+  /*   height: 203px; */
+}
+
+/* Profile card: user name heading */
+.profile-user h1 {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 300;
+  width: 100%;
+  color: white;
+}
+/* Profile card: user report subtitle */
+.profile-user p {
+  font-size: 16px;
+  line-height: 20px;
+  color: #bbc0ff;
+  margin-top: var(--spacing-100);
+}
+/* Activity card: main card styles */
+.card {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-property: grid-column, grid-row, transform, width, height;
+}
+/* Activity card: hover effect */
+.card:hover {
+  transform: translateY(-3px);
+}
+/* Activity card: title styles */
+.card h1 {
+  font-size: var(--spacing-200);
+  line-height: 21px;
+  font-weight: 500;
+}
+
+/* Profile card: user info row */
+.profile-user {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-200);
+  background-color: #5747ea;
+  /*  height: 133px; */
+  border-radius: 15px;
+  padding: 32px;
+  color: #bbc0ff;
+  width: 100%;
+}
+/* Profile card: user image */
+.profile-img {
+  border: 4px solid #fff; /* White border */
+  border-radius: 50%;
+  height: 93.5px;
+  object-fit: cover;
+  border-radius: 1px solid white;
+  max-width: 100%;
+}
+
+/* Profile card: header for name and subtitle */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: var(--spacing-100);
+}
+/* Profile card: filter buttons row */
+.profile-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--spacing-200);
+}
+
+/* Profile card: filter button styles */
+.profile-filter button {
+  background: none;
+  border: none;
+
+  color: #7078c9;
+  font-size: 18px;
+  line-height: 21px;
+  cursor: pointer;
+  margin: 0 var(--spacing-100);
+  padding: var(--spacing-100) var(--spacing-200);
+  border-radius: 5px;
+  transition: all 0.3s, color 0.3s;
+  scale: 1;
+}
+
+/* Profile card: filter button hover */
+.profile-filter button:hover {
+  color: var(--white);
+  background-color: var(--navy-800);
+  scale: 1.05;
+  transform: translateY(-1px);
+}
+
+/* Card image container: colored top section for each card */
+.card-img-container {
+  position: relative;
+  z-index: 1;
+  object-position: right;
+  display: flex;
+  justify-content: flex-end;
+  height: clamp(50px, 10vw, 155px);
+  /* max-height: 160px; */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card image: icon inside colored section */
+.card-img-container img {
+  height: 78px;
+} /* Card inner container */
+
+/* Image containers for each activity */
+
+/* Card content: main stats and info */
+.card-content {
+  padding: var(--spacing-300);
+  display: flex;
+  flex-direction: column;
+  /*   gap: var(--spacing-100); */
+}
+
+/* Work card top section color */
+/* Work card top section color */
+.work-img {
+  background-color: var(--orange-300);
+}
+.activity-header button {
+}
+/* Play card top section color */
+/* Play card top section color */
+.play-img {
+  background-color: var(--blue-300);
+}
+
+/* Study card top section color */
+/* Study card top section color */
+.study-img {
+  background-color: var(--pink-400);
+}
+
+/* Exercise card top section color */
+/* Exercise card top section color */
+.exercise-img {
+  background-color: var(--green-400);
+}
+
+/* Social card top section color */
+/* Social card top section color */
+.social-img {
+  background-color: var(--purple-700);
+}
+
+/* Self Care card top section color */
+/* Self Care card top section color */
+.self-care-img {
+  background-color: var(--yellow-300);
+}
+
+/* Card bottom: main content area below colored band */
+.card-bottom {
+  background-color: var(--navy-900);
+  border-radius: 15px;
+  width: 100%;
+  z-index: 2;
+  transition: all 0.3s ease;
+  padding-block: var(--spacing-100);
+  margin-top: -5%;
+  position: relative;
+}
+/* Card bottom: hover effect */
+.card-bottom:hover {
+  background-color: var(--navy-800);
+  cursor: pointer;
+  text-align: center;
+  vertical-align: center;
+}
+.activity-stats p {
+  transition: opacity 0.3s ease;
+}
+
+.activity-stats.fade-out p {
+  opacity: 0;
+}
+
+/* Active state for selected filter button */
+.profile-filter button.active {
+  color: var(--white); /* text turns white */
+  background-color: var(--navy-800); /* darker background */
+  font-weight: 500; /* slightly bolder text */
+  transform: translateY(-1px); /* small lift effect */
+  scale: 1.05; /* a little bigger */
+}
+/* Tablet breakpoint */
+
+/* Activity header: title and ellipsis row */
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Activity stats: hours and previous week */
+.activity-stats {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--spacing-200);
+}
+/* Activity header: title styles */
+.activity-header h1 {
+  font-size: 18px;
+  line-height: 21px;
+  font-weight: 500;
+}
+/* Activity stats: current hours */
+.activity-stats p:nth-child(1) {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 300;
+  font-family: "Rubik";
+  color: #fff;
+  text-align: left;
+}
+/* Activity stats: previous week */
+.activity-stats p:nth-child(2) {
+  color: #bbc0ff;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+/* Activity stats: general paragraph styles */
+.activity-stats p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ellipsis icon styles */
+.activity-ellipsis {
+  cursor: pointer;
+  scale: 1;
+  transition: all 0.3s ease;
+}
+/* Ellipsis icon hover effect */
+.activity-ellipsis:hover {
+  scale: 1.15;
+}
+
+/* Responsive grid layout for desktop/tablet */
+@media (min-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .container {
+    max-width: 1000px;
+    display: grid;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    row-gap: clamp(1rem, 2vw, 2rem);
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-auto-rows: min-content;
+    align-self: center;
+    margin: 0 auto;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .attribution {
+    grid-column: 2;
+  }
+
+  /* Profile card grid span for desktop/tablet */
+  .profile-card {
+    grid-column: span 3;
+  }
+
+  /* Profile filter row centering for desktop/tablet */
+  .profile-filter {
+    justify-content: center;
+  }
+  /* Activity stats column layout for desktop/tablet */
+  .activity-stats {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--spacing-100);
+  }
+  /* Grid placement for work card */
+  .profile-card {
+    grid-column: 1 / 4; /* Span all 3 columns */
+    grid-row: 1;
+  }
+
+  /* First row of activity cards */
+  .work {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .play {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .study {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  /* Second row of activity cards */
+  .exercise {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .social {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .selfcare {
+    grid-column: 3;
+    grid-row: 3;
+  }
+  .card-img-container {
+    height: 60px;
+  }
+}
+
+.attribution {
+  text-align: center;
+  margin-top: var(--spacing-400);
+  font-size: 14px;
+  color: #bbc0ff;
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1200px;
+    height: auto;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    column-gap: clamp(2rem, 4vw, 1.5rem);
+    row-gap: clamp(1.5rem, 3vw, 0.5rem);
+    align-items: center;
+    justify-items: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .profile-card {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    width: 300px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    height: 100;
+  }
+
+  .profile-user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 4rem;
+  }
+
+  .profile-filter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .profile-header h1 {
+    font-size: 2.5rem;
+    line-height: 120%;
+  }
+  .work {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .play {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .study {
+    grid-row: 1;
+    grid-column: 4;
+  }
+  .exercise {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .social {
+    grid-row: 2;
+    grid-column: 3;
+  }
+  .selfcare {
+    grid-row: 2;
+    grid-column: 4;
+  }
+  .attribution {
+    grid-column: 2/4;
+    grid-row: 3;
+    justify-self: center; /* centers it horizontally within the spanned area */
+    align-self: center; /* centers it vertically if needed */
+  }
+}
